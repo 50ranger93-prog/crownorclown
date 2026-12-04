@@ -108,7 +108,8 @@
   "floor:2026:w11",
   "cannon:2026:w12",
   "bomber:2026:w12",
-  "poll:cooked:13"
+  "poll:cooked:13",
+  "bunk:2026:w13:951407474:4430737"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -177,7 +178,8 @@
   "a0ec082dff0572bc",
   "6373167eaaeb0e73",
   "68a7c44906acdf5c",
-  "0c1625274a9bc8e9"
+  "0c1625274a9bc8e9",
+  "36732d616fa91bc1"
  ],
  "managers": {
   "": 29,
@@ -194,7 +196,7 @@
   "Walt's Fault": 2,
   "BorderPatrol Vol 2": 1,
   "OnlyFins": 2,
-  "Quintin's Marvelous Team": 1,
+  "Quintin's Marvelous Team": 2,
   "REDBIRDSKELLY": 1,
   "Quinn's Tremendous Team": 1,
   "Wait What!?": 1,
@@ -238,7 +240,7 @@
   "member/top": 1,
   "ref/quiet": 1,
   "roundup/board-points": 1,
-  "bunk/arith": 1,
+  "bunk/arith": 2,
   "faab/terse": 2,
   "bunk/percent": 1,
   "faab/share": 1,
@@ -254,7 +256,7 @@
  "kinds": {
   "poll": 17,
   "member": 14,
-  "bunk": 9,
+  "bunk": 10,
   "faab": 7,
   "benched": 6,
   "news": 5,
@@ -280,7 +282,7 @@
   "2026-11-19": 4,
   "2026-11-22": 1,
   "2026-11-25": 4,
-  "2026-12-03": 1
+  "2026-12-03": 2
  },
- "lastKind": "poll"
+ "lastKind": "bunk"
 }
