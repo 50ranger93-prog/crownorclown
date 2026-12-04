@@ -107,7 +107,8 @@
   "packed:2026:w11",
   "floor:2026:w11",
   "cannon:2026:w12",
-  "bomber:2026:w12"
+  "bomber:2026:w12",
+  "poll:cooked:13"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -175,10 +176,11 @@
   "52fc54ffd3d14ba4",
   "a0ec082dff0572bc",
   "6373167eaaeb0e73",
-  "68a7c44906acdf5c"
+  "68a7c44906acdf5c",
+  "0c1625274a9bc8e9"
  ],
  "managers": {
-  "": 28,
+  "": 29,
   "TumbleWEED Tactics": 2,
   "Stockholm Sack Exchange": 1,
   "Miami Hurriphins": 1,
@@ -214,7 +216,7 @@
   "THE MAD KING$ XCIII": 1
  },
  "angles": {
-  "poll/poll": 16,
+  "poll/poll": 17,
   "member/record": 4,
   "bunk/crowd": 2,
   "faab/bold": 1,
@@ -250,7 +252,7 @@
   "benched/left-behind": 1
  },
  "kinds": {
-  "poll": 16,
+  "poll": 17,
   "member": 14,
   "bunk": 9,
   "faab": 7,
@@ -277,7 +279,8 @@
   "2026-11-12": 3,
   "2026-11-19": 4,
   "2026-11-22": 1,
-  "2026-11-25": 4
+  "2026-11-25": 4,
+  "2026-12-03": 1
  },
- "lastKind": "bums"
+ "lastKind": "poll"
 }
