@@ -114,7 +114,8 @@
   "tank:2026:w12",
   "packed:2026:w12",
   "floor:2026:w12",
-  "cannon:2026:w13"
+  "cannon:2026:w13",
+  "bomber:2026:w13"
  ],
  "texts": [
   "40aeea709920a2b1",
