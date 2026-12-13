@@ -119,7 +119,8 @@
   "tank:2026:w13",
   "poll:cooked:14",
   "packed:2026:w13",
-  "ref:401772966"
+  "ref:401772966",
+  "roundup:Board 1:13"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -192,10 +193,11 @@
   "36732d616fa91bc1",
   "a937bd26ec316634",
   "0490c2cd3077d0ff",
-  "d3ff54fafcdcaa9f"
+  "d3ff54fafcdcaa9f",
+  "b443058431383d13"
  ],
  "managers": {
-  "": 31,
+  "": 32,
   "TumbleWEED Tactics": 2,
   "Stockholm Sack Exchange": 1,
   "Miami Hurriphins": 1,
@@ -240,7 +242,7 @@
   "news/desk": 2,
   "member/points": 4,
   "ref/named": 1,
-  "roundup/board": 1,
+  "roundup/board": 2,
   "bunk/ledger": 2,
   "member/streak": 4,
   "faab/price": 2,
@@ -275,7 +277,7 @@
   "benched": 6,
   "news": 5,
   "ref": 3,
-  "roundup": 2,
+  "roundup": 3,
   "bums": 2,
   "quiet": 1,
   "tightwad": 1,
@@ -299,7 +301,7 @@
   "2026-12-03": 2,
   "2026-12-04": 1,
   "2026-12-11": 1,
-  "2026-12-12": 1
+  "2026-12-12": 2
  },
- "lastKind": "ref"
+ "lastKind": "roundup"
 }
