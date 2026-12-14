@@ -122,7 +122,8 @@
   "ref:401772966",
   "roundup:Board 1:13",
   "floor:2026:w13",
-  "benched:2026:w14:976183547:2:4428718"
+  "benched:2026:w14:976183547:2:4428718",
+  "member:2026:w13:951407474:2"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -197,12 +198,13 @@
   "0490c2cd3077d0ff",
   "d3ff54fafcdcaa9f",
   "b443058431383d13",
-  "0ea04034b2a6959d"
+  "0ea04034b2a6959d",
+  "712cb97a0802d0a9"
  ],
  "managers": {
   "": 32,
   "TumbleWEED Tactics": 2,
-  "Stockholm Sack Exchange": 1,
+  "Stockholm Sack Exchange": 2,
   "Miami Hurriphins": 1,
   "Big birds rockin'": 1,
   "Andrew's Astounding Team": 1,
@@ -256,7 +258,7 @@
   "quiet/lurk": 1,
   "tightwad/untouched": 1,
   "news/who-cares": 1,
-  "member/top": 1,
+  "member/top": 2,
   "ref/quiet": 2,
   "roundup/board-points": 1,
   "bunk/arith": 2,
@@ -274,7 +276,7 @@
  },
  "kinds": {
   "poll": 18,
-  "member": 15,
+  "member": 16,
   "bunk": 10,
   "faab": 7,
   "benched": 7,
@@ -305,7 +307,7 @@
   "2026-12-04": 1,
   "2026-12-11": 1,
   "2026-12-12": 2,
-  "2026-12-13": 1
+  "2026-12-13": 2
  },
- "lastKind": "benched"
+ "lastKind": "member"
 }
