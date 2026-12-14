@@ -121,7 +121,8 @@
   "packed:2026:w13",
   "ref:401772966",
   "roundup:Board 1:13",
-  "floor:2026:w13"
+  "floor:2026:w13",
+  "benched:2026:w14:976183547:2:4428718"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -195,7 +196,8 @@
   "a937bd26ec316634",
   "0490c2cd3077d0ff",
   "d3ff54fafcdcaa9f",
-  "b443058431383d13"
+  "b443058431383d13",
+  "0ea04034b2a6959d"
  ],
  "managers": {
   "": 32,
@@ -218,7 +220,7 @@
   "Wait What!?": 1,
   "Tatanka": 1,
   "The Veep!": 2,
-  "Toxic Toots": 1,
+  "Toxic Toots": 2,
   "Kellen's Top-Notch Team": 1,
   "Lonestar legends": 1,
   "801 BOLTGNG ⚡️": 1,
@@ -247,7 +249,7 @@
   "bunk/ledger": 2,
   "member/streak": 4,
   "faab/price": 2,
-  "benched/coin": 1,
+  "benched/coin": 2,
   "bunk/goose": 2,
   "bums/roll": 2,
   "news/plain": 1,
@@ -275,7 +277,7 @@
   "member": 15,
   "bunk": 10,
   "faab": 7,
-  "benched": 6,
+  "benched": 7,
   "news": 5,
   "ref": 3,
   "roundup": 3,
@@ -302,7 +304,8 @@
   "2026-12-03": 2,
   "2026-12-04": 1,
   "2026-12-11": 1,
-  "2026-12-12": 2
+  "2026-12-12": 2,
+  "2026-12-13": 1
  },
- "lastKind": "roundup"
+ "lastKind": "benched"
 }
