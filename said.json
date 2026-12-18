@@ -128,7 +128,8 @@
   "bomber:2026:w14",
   "tank:2026:w14",
   "packed:2026:w14",
-  "poll:cooked:15"
+  "poll:cooked:15",
+  "bunk:2026:w15:951407474:4612826"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -205,7 +206,8 @@
   "b443058431383d13",
   "0ea04034b2a6959d",
   "712cb97a0802d0a9",
-  "1cf46743e65d57f4"
+  "1cf46743e65d57f4",
+  "fdb97a0cecbb613e"
  ],
  "managers": {
   "": 33,
@@ -231,7 +233,7 @@
   "Toxic Toots": 2,
   "Kellen's Top-Notch Team": 1,
   "Lonestar legends": 1,
-  "801 BOLTGNG ⚡️": 1,
+  "801 BOLTGNG ⚡️": 2,
   "Sack Queen Supreme": 1,
   "AREA 51": 1,
   "Jack X": 1,
@@ -269,7 +271,7 @@
   "roundup/board-points": 1,
   "bunk/arith": 2,
   "faab/terse": 2,
-  "bunk/percent": 1,
+  "bunk/percent": 2,
   "faab/share": 1,
   "surprise/award": 1,
   "bunk/quiet-one": 1,
@@ -283,7 +285,7 @@
  "kinds": {
   "poll": 19,
   "member": 16,
-  "bunk": 10,
+  "bunk": 11,
   "faab": 7,
   "benched": 7,
   "news": 5,
@@ -314,7 +316,7 @@
   "2026-12-11": 1,
   "2026-12-12": 2,
   "2026-12-13": 2,
-  "2026-12-17": 1
+  "2026-12-17": 2
  },
- "lastKind": "poll"
+ "lastKind": "bunk"
 }
