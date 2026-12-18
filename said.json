@@ -127,7 +127,8 @@
   "cannon:2026:w14",
   "bomber:2026:w14",
   "tank:2026:w14",
-  "packed:2026:w14"
+  "packed:2026:w14",
+  "poll:cooked:15"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -203,10 +204,11 @@
   "d3ff54fafcdcaa9f",
   "b443058431383d13",
   "0ea04034b2a6959d",
-  "712cb97a0802d0a9"
+  "712cb97a0802d0a9",
+  "1cf46743e65d57f4"
  ],
  "managers": {
-  "": 32,
+  "": 33,
   "TumbleWEED Tactics": 2,
   "Stockholm Sack Exchange": 2,
   "Miami Hurriphins": 1,
@@ -243,7 +245,7 @@
   "Dime to Take Her Home": 1
  },
  "angles": {
-  "poll/poll": 18,
+  "poll/poll": 19,
   "member/record": 5,
   "bunk/crowd": 2,
   "faab/bold": 1,
@@ -279,7 +281,7 @@
   "benched/left-behind": 1
  },
  "kinds": {
-  "poll": 18,
+  "poll": 19,
   "member": 16,
   "bunk": 10,
   "faab": 7,
@@ -311,7 +313,8 @@
   "2026-12-04": 1,
   "2026-12-11": 1,
   "2026-12-12": 2,
-  "2026-12-13": 2
+  "2026-12-13": 2,
+  "2026-12-17": 1
  },
- "lastKind": "member"
+ "lastKind": "poll"
 }
