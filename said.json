@@ -130,7 +130,8 @@
   "packed:2026:w14",
   "poll:cooked:15",
   "bunk:2026:w15:951407474:4612826",
-  "floor:2026:w14"
+  "floor:2026:w14",
+  "faab:2026:951407474:24e3dc9b-73dc-4b17-a74f-7d50f9f42384"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -208,11 +209,12 @@
   "0ea04034b2a6959d",
   "712cb97a0802d0a9",
   "1cf46743e65d57f4",
-  "fdb97a0cecbb613e"
+  "fdb97a0cecbb613e",
+  "be71a44bc68366c3"
  ],
  "managers": {
   "": 33,
-  "TumbleWEED Tactics": 2,
+  "TumbleWEED Tactics": 3,
   "Stockholm Sack Exchange": 2,
   "Miami Hurriphins": 1,
   "Big birds rockin'": 1,
@@ -277,7 +279,7 @@
   "surprise/award": 1,
   "bunk/quiet-one": 1,
   "benched/gap": 2,
-  "faab/anonymous": 1,
+  "faab/anonymous": 2,
   "benched/math": 1,
   "news/blurb": 1,
   "member/unlucky": 1,
@@ -287,7 +289,7 @@
   "poll": 19,
   "member": 16,
   "bunk": 11,
-  "faab": 7,
+  "faab": 8,
   "benched": 7,
   "news": 5,
   "ref": 3,
@@ -317,7 +319,8 @@
   "2026-12-11": 1,
   "2026-12-12": 2,
   "2026-12-13": 2,
-  "2026-12-17": 2
+  "2026-12-17": 2,
+  "2026-12-19": 1
  },
- "lastKind": "bunk"
+ "lastKind": "faab"
 }
