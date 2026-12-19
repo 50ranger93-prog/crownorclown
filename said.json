@@ -131,7 +131,8 @@
   "poll:cooked:15",
   "bunk:2026:w15:951407474:4612826",
   "floor:2026:w14",
-  "faab:2026:951407474:24e3dc9b-73dc-4b17-a74f-7d50f9f42384"
+  "faab:2026:951407474:24e3dc9b-73dc-4b17-a74f-7d50f9f42384",
+  "news:50813336"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -210,10 +211,11 @@
   "712cb97a0802d0a9",
   "1cf46743e65d57f4",
   "fdb97a0cecbb613e",
-  "be71a44bc68366c3"
+  "be71a44bc68366c3",
+  "b95fb87e0118536d"
  ],
  "managers": {
-  "": 33,
+  "": 34,
   "TumbleWEED Tactics": 3,
   "Stockholm Sack Exchange": 2,
   "Miami Hurriphins": 1,
@@ -265,7 +267,7 @@
   "benched/coin": 2,
   "bunk/goose": 2,
   "bums/roll": 2,
-  "news/plain": 1,
+  "news/plain": 2,
   "quiet/lurk": 1,
   "tightwad/untouched": 1,
   "news/who-cares": 1,
@@ -291,7 +293,7 @@
   "bunk": 11,
   "faab": 8,
   "benched": 7,
-  "news": 5,
+  "news": 6,
   "ref": 3,
   "roundup": 3,
   "bums": 2,
@@ -320,7 +322,7 @@
   "2026-12-12": 2,
   "2026-12-13": 2,
   "2026-12-17": 2,
-  "2026-12-19": 1
+  "2026-12-19": 2
  },
- "lastKind": "faab"
+ "lastKind": "news"
 }
