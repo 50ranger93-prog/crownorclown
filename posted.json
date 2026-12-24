@@ -55,6 +55,7 @@
   "poll:2026:w15:Board 1:0",
   "poll:2026:w15:Board 2:0",
   "poll:2026:w15:Board 3:0",
-  "week:2026:w15"
+  "week:2026:w15",
+  "poll:2026:w16:Board 1:0"
  ]
 }
