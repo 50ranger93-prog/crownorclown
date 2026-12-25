@@ -136,7 +136,8 @@
   "cannon:2026:w15",
   "bomber:2026:w15",
   "tank:2026:w15",
-  "poll:cooked:16"
+  "poll:cooked:16",
+  "member:2026:w15:951407474:3"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -217,7 +218,8 @@
   "fdb97a0cecbb613e",
   "be71a44bc68366c3",
   "b95fb87e0118536d",
-  "f51c53fa549e02fd"
+  "f51c53fa549e02fd",
+  "8a3583f261fa2049"
  ],
  "managers": {
   "": 35,
@@ -225,7 +227,7 @@
   "Stockholm Sack Exchange": 2,
   "Miami Hurriphins": 1,
   "Big birds rockin'": 1,
-  "Andrew's Astounding Team": 1,
+  "Andrew's Astounding Team": 2,
   "Max's Magnificent Team": 1,
   "No Flokin": 1,
   "Slapworthy": 1,
@@ -267,7 +269,7 @@
   "ref/named": 1,
   "roundup/board": 2,
   "bunk/ledger": 2,
-  "member/streak": 4,
+  "member/streak": 5,
   "faab/price": 2,
   "benched/coin": 2,
   "bunk/goose": 2,
@@ -294,7 +296,7 @@
  },
  "kinds": {
   "poll": 20,
-  "member": 16,
+  "member": 17,
   "bunk": 11,
   "faab": 8,
   "benched": 7,
@@ -328,7 +330,7 @@
   "2026-12-13": 2,
   "2026-12-17": 2,
   "2026-12-19": 2,
-  "2026-12-24": 1
+  "2026-12-24": 2
  },
- "lastKind": "poll"
+ "lastKind": "member"
 }
