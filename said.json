@@ -137,7 +137,8 @@
   "bomber:2026:w15",
   "tank:2026:w15",
   "poll:cooked:16",
-  "member:2026:w15:951407474:3"
+  "member:2026:w15:951407474:3",
+  "bunk:2026:w16:1963204215:4241478"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -219,7 +220,8 @@
   "be71a44bc68366c3",
   "b95fb87e0118536d",
   "f51c53fa549e02fd",
-  "8a3583f261fa2049"
+  "8a3583f261fa2049",
+  "f351f20f994041f5"
  ],
  "managers": {
   "": 35,
@@ -239,7 +241,7 @@
   "Quintin's Marvelous Team": 2,
   "REDBIRDSKELLY": 1,
   "Quinn's Tremendous Team": 1,
-  "Wait What!?": 1,
+  "Wait What!?": 2,
   "Tatanka": 1,
   "The Veep!": 2,
   "Toxic Toots": 2,
@@ -286,7 +288,7 @@
   "bunk/percent": 2,
   "faab/share": 1,
   "surprise/award": 1,
-  "bunk/quiet-one": 1,
+  "bunk/quiet-one": 2,
   "benched/gap": 2,
   "faab/anonymous": 2,
   "benched/math": 1,
@@ -297,7 +299,7 @@
  "kinds": {
   "poll": 20,
   "member": 17,
-  "bunk": 11,
+  "bunk": 12,
   "faab": 8,
   "benched": 7,
   "news": 6,
@@ -330,7 +332,7 @@
   "2026-12-13": 2,
   "2026-12-17": 2,
   "2026-12-19": 2,
-  "2026-12-24": 2
+  "2026-12-24": 3
  },
- "lastKind": "member"
+ "lastKind": "bunk"
 }
