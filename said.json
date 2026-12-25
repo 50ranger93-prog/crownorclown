@@ -139,7 +139,8 @@
   "poll:cooked:16",
   "member:2026:w15:951407474:3",
   "bunk:2026:w16:1963204215:4241478",
-  "floor:2026:w15"
+  "floor:2026:w15",
+  "benched:2026:w16:951407474:5:4432708"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -222,7 +223,8 @@
   "b95fb87e0118536d",
   "f51c53fa549e02fd",
   "8a3583f261fa2049",
-  "f351f20f994041f5"
+  "f351f20f994041f5",
+  "9d31b6a011cbc054"
  ],
  "managers": {
   "": 35,
@@ -235,7 +237,7 @@
   "No Flokin": 1,
   "Slapworthy": 1,
   "Ashton Powers": 1,
-  "Payton's Pointed Team": 2,
+  "Payton's Pointed Team": 3,
   "Walt's Fault": 2,
   "BorderPatrol Vol 2": 1,
   "OnlyFins": 2,
@@ -292,7 +294,7 @@
   "bunk/quiet-one": 2,
   "benched/gap": 2,
   "faab/anonymous": 2,
-  "benched/math": 1,
+  "benched/math": 2,
   "news/blurb": 1,
   "member/unlucky": 1,
   "benched/left-behind": 1
@@ -302,7 +304,7 @@
   "member": 17,
   "bunk": 12,
   "faab": 8,
-  "benched": 7,
+  "benched": 8,
   "news": 6,
   "ref": 3,
   "roundup": 3,
@@ -333,7 +335,8 @@
   "2026-12-13": 2,
   "2026-12-17": 2,
   "2026-12-19": 2,
-  "2026-12-24": 3
+  "2026-12-24": 3,
+  "2026-12-25": 1
  },
- "lastKind": "bunk"
+ "lastKind": "benched"
 }
