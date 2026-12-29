@@ -733,6 +733,17 @@
   .watch-field li.on b{font-weight:700}
   .watch-card.crown .watch-field li.on i{color:var(--gold)}
   .watch-card.vest .watch-field li.on i{color:var(--clown)}
+  .res-tag{
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;
+    padding:1px 5px;border-radius:2px;border:1px solid var(--line);
+    color:var(--bone-dim);white-space:nowrap;vertical-align:1px;
+  }
+  .res-tag.f{border-color:rgba(231,178,60,.55);color:var(--gold)}
+  .res-tag.c{border-color:rgba(214,59,42,.55);color:#F0A79C}
+  .res-note{
+    font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--bone-dim);padding:10px 14px 0;border-top:1px solid var(--line);margin-top:4px;
+  }
   .watch-miss{
     font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
     color:#F0A79C;margin-top:10px;
@@ -741,6 +752,70 @@
   @media(max-width:900px){
     .lg-grid,.res-grid{grid-template-columns:1fr}
     .watch{grid-template-columns:1fr}
+  }
+
+  /* ---- THE RACE — the playoff block. Hidden until a board actually reaches its bracket,
+     so out of season there is no empty frame sitting under the hero. ---- */
+  .race{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(70% 60% at 12% 0%,rgba(231,178,60,.10),transparent 70%),
+      radial-gradient(70% 60% at 88% 100%,rgba(214,59,42,.12),transparent 72%),
+      var(--ink-2);
+    padding:60px 0 64px;
+  }
+  .race-ey{margin-bottom:22px}
+  .race-head{
+    font-family:var(--disp);text-transform:uppercase;
+    font-size:clamp(38px,7.4vw,86px);line-height:.88;letter-spacing:.01em;
+    color:var(--bone);text-wrap:balance;
+  }
+  .race-head .c{color:var(--gold);display:block}
+  .race-head .v{color:var(--clown);display:block;text-shadow:0 0 42px rgba(214,59,42,.3)}
+  .race-sub{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--bone-dim);margin-top:18px}
+  .race-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+  .race-card{border:1px solid var(--line);border-radius:6px;background:rgba(10,13,10,.55);padding:22px 24px 18px}
+  .race-card.crown{border-color:rgba(231,178,60,.5)}
+  .race-card.vest{border-color:rgba(214,59,42,.5)}
+  .race-k{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+  .race-card.crown .race-k{color:var(--gold)}
+  .race-card.vest .race-k{color:var(--clown)}
+  .race-card .race-note{font-family:var(--mono);font-size:10.5px;color:var(--bone-dim);margin-top:4px}
+  .race-tie{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .race-tie:first-of-type{border-top:0;padding-top:8px}
+  .race-brd{
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--bone-dim);margin-bottom:9px;display:flex;justify-content:space-between;gap:10px;
+  }
+  .race-brd .st{color:var(--bone-dim);opacity:.8}
+  .race-card.crown .race-brd .st.done{color:var(--gold)}
+  .race-card.vest .race-brd .st.done{color:var(--clown)}
+  .race-side{
+    display:flex;align-items:baseline;gap:10px;
+    font-family:var(--mono);font-size:12.5px;color:var(--bone);padding:5px 0;
+  }
+  .race-side .pill{
+    flex:none;font-size:9.5px;letter-spacing:.08em;padding:2px 6px;border-radius:2px;
+    border:1px solid var(--line);color:var(--bone-dim);background:var(--ink-3);
+  }
+  .race-card.crown .race-side .pill.top{border-color:var(--gold);color:var(--gold)}
+  .race-card.vest .race-side .pill.top{border-color:var(--clown);color:#F0A79C}
+  .race-side .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .race-side .pf{flex:none;color:var(--bone-dim);font-size:11.5px}
+  .race-side .lv{flex:none;font-weight:700}
+  .race-card.crown .race-side .lv{color:var(--gold)}
+  .race-card.vest .race-side .lv{color:#F0A79C}
+  .race-side.out{color:var(--bone-dim)}
+  .race-side.out .nm{text-decoration:line-through;opacity:.65}
+  .race-side.won .nm{font-weight:700;color:var(--bone)}
+  .race-vs{
+    font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--bone-dim);opacity:.5;padding:1px 0 1px 2px;
+  }
+  .race-foot{font-family:var(--mono);font-size:11px;color:var(--bone-dim);margin-top:26px}
+  @media(max-width:900px){
+    .race-grid{grid-template-columns:1fr}
+    .race{padding:44px 0 48px}
   }
 
   /* ---- seats-left urgency bar ---- */
@@ -1353,6 +1428,19 @@
     </div>
   </div>
 </header>
+
+<!-- THE RACE — the bracket, read live from ESPN on every page load. Stays hidden until a board
+     actually reaches its playoffs and never calls a winner until all three boards are settled,
+     so an in-progress board can't put a name under a crown it hasn't won. -->
+<section class="race" id="race" hidden>
+  <div class="wrap">
+    <div class="eyebrow race-ey" id="race-ey">The race</div>
+    <h2 class="race-head" id="race-head"></h2>
+    <div class="race-sub" id="race-sub"></div>
+    <div class="race-grid" id="race-grid"></div>
+    <p class="race-foot" id="race-foot"></p>
+  </div>
+</section>
 
 <!-- AROUND THE LEAGUE — the real NFL week, pulled live from ESPN, rotates on its own.
      Stays hidden unless the fetch actually returns games, so a bad day shows nothing
@@ -2136,7 +2224,9 @@
     }
     function load(l){
       if(!l.espnId) return Promise.resolve({league:l,teams:null,reason:'nolink'});
-      var url=API+l.espnId+'?view=mTeam&view=mStandings';
+      // mMatchupScore comes along for the bracket: THE RACE is derived from the real schedule
+      // rather than from anybody's idea of who ought to be in it.
+      var url=API+l.espnId+'?view=mTeam&view=mStandings&view=mMatchupScore';
       function pull(){
         return fetch(url,{credentials:'omit'})
           .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
@@ -2147,15 +2237,21 @@
         .then(function(j){
           var teams=((j&&j.teams)||[]).map(function(t){
             var o=(t.record&&t.record.overall)||{};
-            return {name:teamName(t),w:o.wins||0,l:o.losses||0,t:o.ties||0,pf:o.pointsFor||0,seed:t.playoffSeed||0};
+            return {id:t.id,name:teamName(t),w:o.wins||0,l:o.losses||0,t:o.ties||0,pf:o.pointsFor||0,
+                    seed:t.playoffSeed||0,fin:t.rankCalculatedFinal||t.rankFinal||0};
           });
-          // ESPN's own seed is the league's real order — its tiebreaks, not ours. Use it
-          // whenever every team has one; before that (preseason) fall back to record, then points.
+          // Three orders, most authoritative first. Once the playoffs are over ESPN writes a
+          // final rank and THAT is where the money sits — a bracket run can move a 4 seed to
+          // 1st, so the table has to follow the finish, not the seed it went in on.
+          var ranked = teams.length>0 && teams.every(function(x){ return x.fin>0; });
           var seeded = teams.length>0 && teams.every(function(x){ return x.seed>0; });
-          teams.sort(seeded
-            ? function(a,b){ return a.seed-b.seed; }
-            : function(a,b){ return (b.w-a.w) || (b.pf-a.pf); });
-          return {league:l,teams:teams};
+          teams.sort(ranked
+            ? function(a,b){ return a.fin-b.fin; }
+            : seeded
+              ? function(a,b){ return a.seed-b.seed; }
+              : function(a,b){ return (b.w-a.w) || (b.pf-a.pf); });
+          teams.final = ranked;
+          return {league:l,teams:teams,schedule:(j&&j.schedule)||[],week:(j&&j.scoringPeriodId)||0};
         })
         .catch(function(){ return {league:l,teams:null,reason:'blocked'}; });
     }
@@ -2175,16 +2271,190 @@
       } else {
         // pre-season everyone sits on 0.0 — don't gild a podium that hasn't been earned
         var scored = s.teams.some(function(t){ return t.pf>0; });
+        // Mid-bracket the regular-season table is not the payout order: a 4 seed can be in the
+        // final and the top seed already out. So while the bracket is running the shading comes
+        // off entirely and the two things that are actually true get said instead — who is in
+        // the final, and who is in the game for last. The podium returns on ESPN's final ranks.
+        var br = s.race && (s.race.crown.length || s.race.vest.length);
+        var settled = !!s.teams.final;
+        var tag = {};
+        if(br){
+          s.race.crown.forEach(function(g){ g.sides.forEach(function(x){ tag[x.t.id]='Final'; }); });
+          s.race.vest.forEach(function(g){ g.sides.forEach(function(x){ tag[x.t.id]='11th/12th'; }); });
+        }
+        var shade = scored && (settled || !br);
         body='<table class="res-table"><tr><th></th><th>Team</th><th>Rec</th><th>PF</th></tr>'+
           s.teams.map(function(t,i){
-            var cls = !scored ? '' : (i<3 ? 'pay' : (i===s.teams.length-1 ? 'last' : ''));
+            var cls = !shade ? '' : (i<3 ? 'pay' : (i===s.teams.length-1 ? 'last' : ''));
+            var mark = tag[t.id] ? ' <span class="res-tag '+(tag[t.id]==='Final'?'f':'c')+'">'+tag[t.id]+'</span>' : '';
             return '<tr class="'+cls+'"><td class="r">'+(i+1)+'</td>'+
-              '<td>'+esc(t.name)+'</td>'+
+              '<td>'+esc(t.name)+mark+'</td>'+
               '<td class="rec">'+t.w+'-'+t.l+(t.t?'-'+t.t:'')+'</td>'+
               '<td class="pf" style="animation-delay:'+(i*55)+'ms">'+t.pf.toFixed(1)+'</td></tr>';
-          }).join('')+'</table>';
+          }).join('')+'</table>'+
+          (br&&!settled ? '<div class="res-note">Money and the cellar settle after Week 18.</div>' : '');
       }
       return '<div class="res-card">'+head+body+'</div>';
+    }
+
+    // ---- THE RACE ---------------------------------------------------------------------
+    // The bracket comes off the real schedule, not off anybody's idea of who ought to be in
+    // it. A playoff matchup is any matchup ESPN has tagged with a tier; the highest tagged
+    // matchup period is the round that is being played now.
+    //
+    // The crown field is that round's winners-bracket game (or games, if a board is still in
+    // its semifinals). The vest field is the 11th/12th game — which is the consolation game
+    // between the two teams that LOST the round before, because that is how ESPN ladders the
+    // bottom four. Deriving it that way means a reseed or a shuffled ladder can't leave the
+    // page pointing at the wrong pair, which is the one mistake here nobody would forgive.
+    var WORDS=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+    function word(n){ return WORDS[n]||String(n); }
+
+    function sideOf(s,id){
+      for(var i=0;i<s.teams.length;i++) if(s.teams[i].id===id) return s.teams[i];
+      return null;
+    }
+    function bracket(s){
+      if(!s.teams||!s.teams.length||!s.schedule||!s.schedule.length) return null;
+      var post=s.schedule.filter(function(m){
+        return m.playoffTierType && m.playoffTierType!=='NONE';
+      });
+      if(!post.length) return null;                        // regular season — no race yet
+      var finalMP=post.reduce(function(a,m){ return Math.max(a,m.matchupPeriodId||0); },0);
+      var here=post.filter(function(m){ return m.matchupPeriodId===finalMP; });
+      var before=post.filter(function(m){ return m.matchupPeriodId===finalMP-1; });
+
+      function pair(m){
+        var h=sideOf(s,m.home&&m.home.teamId), a=sideOf(s,m.away&&m.away.teamId);
+        if(!h||!a) return null;
+        var hp=(m.home&&m.home.totalPoints)||0, ap=(m.away&&m.away.totalPoints)||0;
+        var done=!!(m.winner&&m.winner!=='UNDECIDED');
+        return {
+          lg:s.league.name, done:done, live:(hp>0||ap>0),
+          sides:[{t:h,pts:hp},{t:a,pts:ap}],
+          winId: done ? (m.winner==='HOME'?h.id:a.id) : 0
+        };
+      }
+      function clean(list){ return list.map(pair).filter(Boolean); }
+
+      // Whoever went out in the round before is who plays for last.
+      var fell={};
+      before.filter(function(m){ return m.playoffTierType==='LOSERS_CONSOLATION_LADDER'; })
+        .forEach(function(m){
+          var hp=(m.home&&m.home.totalPoints)||0, ap=(m.away&&m.away.totalPoints)||0;
+          var lose = m.winner==='HOME' ? m.away : m.winner==='AWAY' ? m.home : (hp>=ap?m.away:m.home);
+          if(lose&&lose.teamId) fell[lose.teamId]=1;
+        });
+
+      var crown=clean(here.filter(function(m){ return m.playoffTierType==='WINNERS_BRACKET'; }));
+      var vest =clean(here.filter(function(m){
+        return m.playoffTierType==='LOSERS_CONSOLATION_LADDER' &&
+               fell[m.home&&m.home.teamId] && fell[m.away&&m.away.teamId];
+      }));
+      return {crown:crown, vest:vest, round:(crown.length===1?'final':'semifinal'), week:s.week};
+    }
+
+    // Every team still standing on a side of the race, with the board it came from, so the
+    // six can be ranked against each other the way the crown is actually settled.
+    function field(sets,side){
+      var out=[];
+      sets.forEach(function(s){
+        var b=s.race; if(!b) return;
+        b[side].forEach(function(g){
+          g.sides.forEach(function(x){
+            out.push({n:x.t.name,pf:x.t.pf,id:x.t.id,lg:g.lg,done:g.done,
+                      winId:g.winId,pts:x.pts,live:g.live});
+          });
+        });
+      });
+      return out;
+    }
+
+    function raceSide(kind,games,ranks){
+      // On the crown card the winner of a game advances; on the vest card the LOSER is the one
+      // who takes it. Same bracket, opposite reading, so it's resolved here rather than stored.
+      var ties=games.map(function(g){
+        var rows=g.sides.map(function(x){
+          var rank=ranks[x.t.id]||0;
+          var takes = g.done && (kind==='crown' ? x.t.id===g.winId : x.t.id!==g.winId);
+          var gone  = g.done && !takes;
+          return '<div class="race-side'+(takes?' won':'')+(gone?' out':'')+'">'+
+            '<span class="pill'+(rank===1?' top':'')+'">#'+rank+(kind==='crown'?' PTS':' LOW')+'</span>'+
+            '<span class="nm">'+esc(x.t.name)+'</span>'+
+            '<span class="pf">'+x.t.pf.toFixed(1)+' PF</span>'+
+            (g.live?'<span class="lv">'+x.pts.toFixed(1)+'</span>':'')+
+          '</div>';
+        });
+        var state = g.done ? 'decided' : g.live ? 'scoring' : 'not started';
+        return '<div class="race-tie"><div class="race-brd"><span>'+esc(g.lg)+' &middot; '+
+          (games.length===1?'final':'bracket')+'</span><span class="st'+(g.done?' done':'')+'">'+
+          state+'</span></div>'+rows[0]+'<div class="race-vs">vs</div>'+rows[1]+'</div>';
+      }).join('');
+
+      var label = kind==='crown'
+        ? 'The crown &middot; '+word(games.length)+' board'+(games.length===1?'':'s')+' still playing'
+        : 'The vest &middot; the 11th/12th game on each board';
+      var note = kind==='crown'
+        ? 'Win your board, then most points of the three winners takes it.'
+        : 'Finish last on your board, then fewest points of the three wears it.';
+      return '<div class="race-card '+kind+'"><div class="race-k">'+label+'</div>'+
+        '<div class="race-note">'+note+'</div>'+ties+'</div>';
+    }
+
+    function race(sets){
+      var sec=document.getElementById('race');
+      if(!sec) return;
+      var live=sets.filter(function(s){ return s.race; });
+      if(!live.length) return;                              // not in the bracket yet — stay hidden
+
+      var crownF=field(sets,'crown'), vestF=field(sets,'vest');
+      if(!crownF.length&&!vestF.length) return;
+
+      // Rank pills: #1 on points for the crown, #1 fewest for the vest, across the whole field.
+      var ranks={};
+      crownF.slice().sort(function(a,b){ return b.pf-a.pf; })
+        .forEach(function(x,i){ ranks[x.id]=i+1; });
+      vestF.slice().sort(function(a,b){ return a.pf-b.pf; })
+        .forEach(function(x,i){ ranks[x.id]=i+1; });
+
+      // Nothing is called until every board has finished. One board settling early can't be
+      // allowed to put a name under the crown while another is still playing for it.
+      var boards=sets.filter(function(s){ return s.teams&&s.teams.length; }).length;
+      var cDone=crownF.filter(function(x){ return x.done; }).length;
+      var vDone=vestF.filter(function(x){ return x.done; }).length;
+      var allIn=(live.length===boards) && cDone===crownF.length && crownF.length>0;
+      var vestIn=(live.length===boards) && vDone===vestF.length && vestF.length>0;
+
+      var head, sub;
+      if(allIn){
+        var champs=crownF.filter(function(x){ return x.id===x.winId; })
+                         .sort(function(a,b){ return b.pf-a.pf; });
+        var worst=vestF.filter(function(x){ return x.id!==x.winId; })
+                       .sort(function(a,b){ return a.pf-b.pf; });
+        head='<span class="c">'+esc((champs[0]||{}).n||'')+' wears the crown.</span>'+
+             (vestIn&&worst[0]?'<span class="v">'+esc(worst[0].n)+' wears the vest.</span>':'');
+        sub=champs.length>1
+          ? 'Three board winners, '+champs[0].pf.toFixed(1)+' points to '+
+            champs[champs.length-1].pf.toFixed(1)+'. Most points took it.'
+          : '';
+      } else {
+        head='<span class="c">'+word(crownF.length)+' left for the crown.</span>'+
+             (vestF.length?'<span class="v">'+word(vestF.length)+' left for the vest.</span>':'');
+        sub='Nothing is called until all three boards are settled.';
+      }
+      document.getElementById('race-head').innerHTML=head;
+      document.getElementById('race-sub').textContent=sub;
+      document.getElementById('race-grid').innerHTML=
+        (crownF.length?raceSide('crown',[].concat.apply([],live.map(function(s){return s.race.crown;})),ranks,allIn):'')+
+        (vestF.length?raceSide('vest',[].concat.apply([],live.map(function(s){return s.race.vest;})),ranks,vestIn):'');
+      document.getElementById('race-foot').textContent =
+        'Read live from ESPN on every page load. Regular-season points are shown beside each team; '+
+        'the bold number is the live playoff total once a round starts scoring.';
+      sec.hidden=false;
+
+      // The hero's standings button is worth more pointed at the race while there is one.
+      var btn=document.querySelector('.hero .hero-actions a[href="#results"]');
+      if(btn){ btn.setAttribute('href','#race'); btn.textContent='The race for the crown'; }
     }
 
     // Where you finished gets you on the list; points decide it from there. Every board sends
@@ -2195,7 +2465,7 @@
     // field wears nothing, and a last-place team doesn't have to be its own league's low scorer
     // to be in the running — it only has to be lower than the other two boards' cellars.
     function claims(sets){
-      var leaders=[], cellar=[], missing=[];
+      var leaders=[], cellar=[], missing=[], bracketed=false;
       sets.forEach(function(s){
         var ts=s.teams;
         // A board is only eligible once it has actually played. Going by the record, not by
@@ -2205,13 +2475,32 @@
           if(s.league.espnId) missing.push({lg:s.league.name, why:(ts&&ts.length)?'not played yet':'standings didn\u2019t load'});
           return;
         }
+        // Once a board is in its bracket the eligible team is whoever is still playing for it,
+        // not whoever sits on top of the regular-season table — that team may already be out.
+        if(s.race && (s.race.crown.length || s.race.vest.length)){
+          bracketed = true;
+          s.race.crown.forEach(function(g){
+            g.sides.forEach(function(x){
+              if(g.done && x.t.id!==g.winId) return;          // knocked out — not a contender
+              leaders.push({n:x.t.name,pf:x.t.pf,lg:s.league.name});
+            });
+          });
+          s.race.vest.forEach(function(g){
+            g.sides.forEach(function(x){
+              if(g.done && x.t.id===g.winId) return;          // won the cellar game — not last
+              cellar.push({n:x.t.name,pf:x.t.pf,lg:s.league.name});
+            });
+          });
+          return;
+        }
         var first=ts[0], last=ts[ts.length-1];
         leaders.push({n:first.name,pf:first.pf,lg:s.league.name});
         cellar.push({n:last.name,pf:last.pf,lg:s.league.name});
       });
       leaders.sort(function(a,b){ return b.pf-a.pf; });
       cellar.sort(function(a,b){ return a.pf-b.pf; });
-      return {crown:leaders[0]||null, vest:cellar[0]||null, leaders:leaders, cellar:cellar, missing:missing};
+      return {crown:leaders[0]||null, vest:cellar[0]||null, leaders:leaders, cellar:cellar,
+              missing:missing, bracketed:bracketed};
     }
 
     // Showing only the verdict makes a wrong one impossible to argue with. The full field of
@@ -2239,15 +2528,26 @@
       if(!el) return;
       var c=claims(sets);
       if(!c.crown&&!c.vest){ el.innerHTML=''; return; }
-      el.innerHTML=
-        watchCard('crown','Crown watch &middot; most points of the league leaders',
-          c.crown,'1st',c.leaders,c.missing)+
-        watchCard('vest','Vest watch &middot; fewest points of the last-place teams',
-          c.vest,'last',c.cellar,c.missing);
+      // During the bracket these cards are a running tally, not a verdict — the team on top of
+      // the points can still lose its final — so the wording says who is still playing rather
+      // than who leads the league, and THE RACE above carries the actual state of the games.
+      el.innerHTML= c.bracketed
+        ? watchCard('crown','Crown watch &middot; most points of who is still playing for it',
+            c.crown,'still alive',c.leaders,c.missing)+
+          watchCard('vest','Vest watch &middot; fewest points of who is still playing for last',
+            c.vest,'still alive',c.cellar,c.missing)
+        : watchCard('crown','Crown watch &middot; most points of the league leaders',
+            c.crown,'1st',c.leaders,c.missing)+
+          watchCard('vest','Vest watch &middot; fewest points of the last-place teams',
+            c.vest,'last',c.cellar,c.missing);
     }
 
     Promise.all(LEAGUES.map(load)).then(function(sets){
+      // The bracket is read once and hung on each set, so the race block, the standings tags
+      // and the watch cards are all reading the same derivation rather than three of their own.
+      sets.forEach(function(s){ s.race = bracket(s); });
       rg.innerHTML=sets.map(card).join('');
+      race(sets);
       watch(sets);
       var stamp=document.getElementById('res-stamp');
       if(!stamp) return;
