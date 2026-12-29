@@ -740,9 +740,10 @@
   }
   .res-tag.f{border-color:rgba(231,178,60,.55);color:var(--gold)}
   .res-tag.c{border-color:rgba(214,59,42,.55);color:#F0A79C}
-  .res-note{
+  /* Not .res-note — that class is already three paragraphs of body copy on this page. */
+  .res-settle{
     font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
-    color:var(--bone-dim);padding:10px 14px 0;border-top:1px solid var(--line);margin-top:4px;
+    color:var(--bone-dim);padding:10px 14px 12px;border-top:1px solid var(--line);
   }
   .watch-miss{
     font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
@@ -2292,7 +2293,7 @@
               '<td class="rec">'+t.w+'-'+t.l+(t.t?'-'+t.t:'')+'</td>'+
               '<td class="pf" style="animation-delay:'+(i*55)+'ms">'+t.pf.toFixed(1)+'</td></tr>';
           }).join('')+'</table>'+
-          (br&&!settled ? '<div class="res-note">Money and the cellar settle after Week 18.</div>' : '');
+          (br&&!settled ? '<div class="res-settle">Money and the cellar settle after Week 18.</div>' : '');
       }
       return '<div class="res-card">'+head+body+'</div>';
     }
@@ -2351,7 +2352,11 @@
         return m.playoffTierType==='LOSERS_CONSOLATION_LADDER' &&
                fell[m.home&&m.home.teamId] && fell[m.away&&m.away.teamId];
       }));
-      return {crown:crown, vest:vest, round:(crown.length===1?'final':'semifinal'), week:s.week};
+      // One winners-bracket game left on this board means this board is in its final; two or
+      // more and it is still in a earlier round. Stamped per game so the card can say which.
+      var round = crown.length===1 ? 'final' : 'semifinal';
+      crown.forEach(function(g){ g.round=round; });
+      return {crown:crown, vest:vest, round:round, week:s.week};
     }
 
     // Every team still standing on a side of the race, with the board it came from, so the
@@ -2362,7 +2367,10 @@
         var b=s.race; if(!b) return;
         b[side].forEach(function(g){
           g.sides.forEach(function(x){
-            out.push({n:x.t.name,pf:x.t.pf,id:x.t.id,lg:g.lg,done:g.done,
+            // ESPN numbers teams per league, so team 3 exists on all three boards. A rank map keyed
+        // on the bare id silently overwrites across boards — which had the highest-scoring team
+        // left in the whole field wearing a #3 pill. The board has to be part of the key.
+        out.push({n:x.t.name,pf:x.t.pf,id:x.t.id,key:g.lg+'|'+x.t.id,lg:g.lg,done:g.done,
                       winId:g.winId,pts:x.pts,live:g.live});
           });
         });
@@ -2375,7 +2383,7 @@
       // who takes it. Same bracket, opposite reading, so it's resolved here rather than stored.
       var ties=games.map(function(g){
         var rows=g.sides.map(function(x){
-          var rank=ranks[x.t.id]||0;
+          var rank=ranks[g.lg+'|'+x.t.id]||0;
           var takes = g.done && (kind==='crown' ? x.t.id===g.winId : x.t.id!==g.winId);
           var gone  = g.done && !takes;
           return '<div class="race-side'+(takes?' won':'')+(gone?' out':'')+'">'+
@@ -2386,8 +2394,11 @@
           '</div>';
         });
         var state = g.done ? 'decided' : g.live ? 'scoring' : 'not started';
+        // The round is per board, not per card: these games are all three boards concatenated,
+        // so the card's own length says nothing about whether a given board is in its final.
+        var round = kind==='crown' ? (g.round||'bracket') : 'last place';
         return '<div class="race-tie"><div class="race-brd"><span>'+esc(g.lg)+' &middot; '+
-          (games.length===1?'final':'bracket')+'</span><span class="st'+(g.done?' done':'')+'">'+
+          round+'</span><span class="st'+(g.done?' done':'')+'">'+
           state+'</span></div>'+rows[0]+'<div class="race-vs">vs</div>'+rows[1]+'</div>';
       }).join('');
 
@@ -2413,9 +2424,9 @@
       // Rank pills: #1 on points for the crown, #1 fewest for the vest, across the whole field.
       var ranks={};
       crownF.slice().sort(function(a,b){ return b.pf-a.pf; })
-        .forEach(function(x,i){ ranks[x.id]=i+1; });
+        .forEach(function(x,i){ ranks[x.key]=i+1; });
       vestF.slice().sort(function(a,b){ return a.pf-b.pf; })
-        .forEach(function(x,i){ ranks[x.id]=i+1; });
+        .forEach(function(x,i){ ranks[x.key]=i+1; });
 
       // Nothing is called until every board has finished. One board settling early can't be
       // allowed to put a name under the crown while another is still playing for it.
