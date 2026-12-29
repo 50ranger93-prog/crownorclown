@@ -67,6 +67,8 @@ function targetForDay(day) {
 // Each kind has more than one home, and they rotate, so the bot fans out across the server
 // instead of filling one channel and leaving the rest dead.
 const ROOM = {
+  // The bracket belongs where the crown and the vest already live, then the busiest rooms.
+  race:     [["crown-and-vest", "crown"], ["general"], ["trash-talk", "trash"]],
   poll:     [["general"], ["trash-talk", "trash"], ["waivers-and-lineups", "waiver"]],
   member:   [["general"], ["trash-talk", "trash"]],
   news:     [["general"], ["waivers-and-lineups", "waiver"]],
@@ -133,9 +135,10 @@ export function choose(facts, ledger, want = 1, only = "") {
   const SHARE = {
     poll: 0.26,      // the ones people actually answer
     member: 0.22,    // nobody is invisible — 36 managers, all of them, on rotation
-    bunk: 0.15,
-    faab: 0.11,
-    benched: 0.10,
+    race: 0.14,      // the bracket — the only thing actually at stake now, so it gets a real share
+    bunk: 0.12,
+    faab: 0.09,
+    benched: 0.09,
     news: 0.08,
     ref: 0.04,
     roundup: 0.04,   // one board a week, every name in it
