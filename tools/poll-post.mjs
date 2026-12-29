@@ -92,12 +92,11 @@ const TEMPLATES = [
     if (unlucky.length < 3) return null;
     return { q: `${b}: who's the unluckiest team so far?`, a: unlucky.map(t => ans(`${t.name} (${t.w}-${t.l})`, "🎲")) };
   },
-  (L, b) => {
-    // Deterministic shuffle off the week, so it isn't the same four names every time it comes up.
-    const seeded = [...L.teams].sort((x, y) => ((x.id * 37 + L.week * 11) % 101) - ((y.id * 37 + L.week * 11) % 101));
-    return { q: `${b}: who makes the first real trade?`, a: seeded.slice(0, 4).map(t => ans(t.name, "🤝")) };
-  }
 ];
+// Retired: "who makes the first real trade?" The trade deadline has passed, so a poll asking the
+// room to pick the next trader is asking about something nobody can do any more. If it's wanted
+// again next season, it was a template taking `seeded` — a week-seeded shuffle of L.teams — and
+// offering the first four names.
 
 function pick(L, label, boardIdx, nth) {
   // Offset by the board so no two leagues get the same question in the same week, and by the
