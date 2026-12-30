@@ -144,7 +144,8 @@
   "cannon:2026:w16",
   "race:2026:951407474:crown:mp17",
   "poll:race-closest:16",
-  "race:2026:951407474:vest:mp17"
+  "race:2026:951407474:vest:mp17",
+  "member:2026:w16:951407474:4"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -231,7 +232,8 @@
   "9d31b6a011cbc054",
   "4f4ff1c281643b63",
   "9d895d0a4e6e9862",
-  "bf6b6d0f0365e627"
+  "bf6b6d0f0365e627",
+  "5215fa5d84de9af4"
  ],
  "managers": {
   "": 38,
@@ -241,7 +243,7 @@
   "Big birds rockin'": 1,
   "Andrew's Astounding Team": 2,
   "Max's Magnificent Team": 1,
-  "No Flokin": 1,
+  "No Flokin": 2,
   "Slapworthy": 1,
   "Ashton Powers": 1,
   "Payton's Pointed Team": 3,
@@ -277,7 +279,7 @@
   "faab/bold": 1,
   "benched/crowd": 1,
   "news/desk": 2,
-  "member/points": 4,
+  "member/points": 5,
   "ref/named": 1,
   "roundup/board": 2,
   "bunk/ledger": 2,
@@ -310,7 +312,7 @@
  },
  "kinds": {
   "poll": 21,
-  "member": 17,
+  "member": 18,
   "bunk": 12,
   "faab": 8,
   "benched": 8,
@@ -347,7 +349,7 @@
   "2026-12-19": 2,
   "2026-12-24": 3,
   "2026-12-25": 1,
-  "2026-12-29": 3
+  "2026-12-29": 4
  },
- "lastKind": "race"
+ "lastKind": "member"
 }
