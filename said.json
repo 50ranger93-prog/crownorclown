@@ -146,7 +146,8 @@
   "poll:race-closest:16",
   "race:2026:951407474:vest:mp17",
   "member:2026:w16:951407474:4",
-  "race:2026:1963204215:crown:mp17"
+  "race:2026:1963204215:crown:mp17",
+  "poll:race-vest-game:16"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -235,10 +236,11 @@
   "9d895d0a4e6e9862",
   "bf6b6d0f0365e627",
   "5215fa5d84de9af4",
-  "66e552a68a023c51"
+  "66e552a68a023c51",
+  "17bd4d1362ae531f"
  ],
  "managers": {
-  "": 39,
+  "": 40,
   "TumbleWEED Tactics": 3,
   "Stockholm Sack Exchange": 2,
   "Miami Hurriphins": 1,
@@ -275,7 +277,7 @@
   "Dime to Take Her Home": 1
  },
  "angles": {
-  "poll/poll": 21,
+  "poll/poll": 22,
   "member/record": 5,
   "bunk/crowd": 2,
   "faab/bold": 1,
@@ -314,7 +316,7 @@
   "race/two-week": 1
  },
  "kinds": {
-  "poll": 21,
+  "poll": 22,
   "member": 18,
   "bunk": 12,
   "faab": 8,
@@ -352,7 +354,7 @@
   "2026-12-19": 2,
   "2026-12-24": 3,
   "2026-12-25": 1,
-  "2026-12-29": 5
+  "2026-12-29": 6
  },
- "lastKind": "race"
+ "lastKind": "poll"
 }
