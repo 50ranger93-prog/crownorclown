@@ -148,7 +148,8 @@
   "member:2026:w16:951407474:4",
   "race:2026:1963204215:crown:mp17",
   "poll:race-vest-game:16",
-  "race:2026:1963204215:vest:mp17"
+  "race:2026:1963204215:vest:mp17",
+  "member:2026:w16:951407474:6"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -239,7 +240,8 @@
   "5215fa5d84de9af4",
   "66e552a68a023c51",
   "17bd4d1362ae531f",
-  "aa086d4272e406eb"
+  "aa086d4272e406eb",
+  "a08c38b1b2f4810f"
  ],
  "managers": {
   "": 41,
@@ -254,7 +256,7 @@
   "Ashton Powers": 1,
   "Payton's Pointed Team": 3,
   "Walt's Fault": 2,
-  "BorderPatrol Vol 2": 1,
+  "BorderPatrol Vol 2": 2,
   "OnlyFins": 2,
   "Quintin's Marvelous Team": 2,
   "REDBIRDSKELLY": 1,
@@ -316,11 +318,12 @@
   "race/points-gap": 1,
   "race/final-set": 1,
   "race/two-week": 1,
-  "race/vest-math": 1
+  "race/vest-math": 1,
+  "member/flat-track": 1
  },
  "kinds": {
   "poll": 22,
-  "member": 18,
+  "member": 19,
   "bunk": 12,
   "faab": 8,
   "benched": 8,
@@ -358,7 +361,7 @@
   "2026-12-24": 3,
   "2026-12-25": 1,
   "2026-12-29": 6,
-  "2026-12-30": 1
+  "2026-12-30": 2
  },
- "lastKind": "race"
+ "lastKind": "member"
 }
