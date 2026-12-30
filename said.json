@@ -143,7 +143,8 @@
   "benched:2026:w16:951407474:5:4432708",
   "cannon:2026:w16",
   "race:2026:951407474:crown:mp17",
-  "poll:race-closest:16"
+  "poll:race-closest:16",
+  "race:2026:951407474:vest:mp17"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -229,10 +230,11 @@
   "f351f20f994041f5",
   "9d31b6a011cbc054",
   "4f4ff1c281643b63",
-  "9d895d0a4e6e9862"
+  "9d895d0a4e6e9862",
+  "bf6b6d0f0365e627"
  ],
  "managers": {
-  "": 37,
+  "": 38,
   "TumbleWEED Tactics": 3,
   "Stockholm Sack Exchange": 2,
   "Miami Hurriphins": 1,
@@ -303,7 +305,8 @@
   "news/blurb": 1,
   "member/unlucky": 1,
   "benched/left-behind": 1,
-  "race/points-gap": 1
+  "race/points-gap": 1,
+  "race/final-set": 1
  },
  "kinds": {
   "poll": 21,
@@ -318,7 +321,7 @@
   "quiet": 1,
   "tightwad": 1,
   "surprise": 1,
-  "race": 1
+  "race": 2
  },
  "days": {
   "2026-10-05": 20,
@@ -344,7 +347,7 @@
   "2026-12-19": 2,
   "2026-12-24": 3,
   "2026-12-25": 1,
-  "2026-12-29": 2
+  "2026-12-29": 3
  },
- "lastKind": "poll"
+ "lastKind": "race"
 }
