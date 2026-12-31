@@ -2493,13 +2493,13 @@
           s.race.crown.forEach(function(g){
             g.sides.forEach(function(x){
               if(g.done && x.t.id!==g.winId) return;          // knocked out — not a contender
-              leaders.push({n:x.t.name,pf:x.t.pf,lg:s.league.name});
+              leaders.push({n:x.t.name,pf:x.t.pf,lg:s.league.name,champ:!!g.done});
             });
           });
           s.race.vest.forEach(function(g){
             g.sides.forEach(function(x){
               if(g.done && x.t.id===g.winId) return;          // won the cellar game — not last
-              cellar.push({n:x.t.name,pf:x.t.pf,lg:s.league.name});
+              cellar.push({n:x.t.name,pf:x.t.pf,lg:s.league.name,champ:!!g.done});
             });
           });
           return;
@@ -2517,7 +2517,7 @@
     // Showing only the verdict makes a wrong one impossible to argue with. The full field of
     // contenders goes on the card, so the standing that qualified each team and the number that
     // beat them are both right there, and a board that didn't make it in says so.
-    function watchCard(kind,label,pick,rank,rows,missing){
+    function watchCard(kind,label,pick,rank,rows,missing,open){
       var field = rows.map(function(r){
         return '<li'+(r===pick?' class="on"':'')+'><span>'+esc(r.lg)+'</span>'+
           '<b>'+esc(r.n)+'</b><i>'+r.pf.toFixed(1)+'</i></li>';
@@ -2529,7 +2529,8 @@
         (pick
           ? '<div class="watch-team">'+esc(pick.n)+'</div>'+
             '<div class="watch-meta">'+pick.pf.toFixed(1)+' PF &middot; '+rank+' in '+esc(pick.lg)+'</div>'
-          : '<div class="watch-team open">Nobody yet</div><div class="watch-meta">No board has played yet</div>')+
+          : '<div class="watch-team open">'+(open?open.team:'Nobody yet')+'</div>'+
+            '<div class="watch-meta">'+(open?open.meta:'No board has played yet')+'</div>')+
         (field?'<ul class="watch-field">'+field+'</ul>':'')+gaps+
         '</div>';
     }
@@ -2539,15 +2540,29 @@
       if(!el) return;
       var c=claims(sets);
       if(!c.crown&&!c.vest){ el.innerHTML=''; return; }
-      // During the bracket these cards are a running tally, not a verdict — the team on top of
-      // the points can still lose its final — so the wording says who is still playing rather
-      // than who leads the league, and THE RACE above carries the actual state of the games.
-      el.innerHTML= c.bracketed
-        ? watchCard('crown','Crown watch &middot; most points of who is still playing for it',
-            c.crown,'still alive',c.leaders,c.missing)+
-          watchCard('vest','Vest watch &middot; fewest points of who is still playing for last',
-            c.vest,'still alive',c.cellar,c.missing)
-        : watchCard('crown','Crown watch &middot; most points of the league leaders',
+      // During the bracket these cards are a tally, not a verdict: the team on top of the points
+      // can still lose its final, so no name goes up. The field stays at six (then three) and the
+      // headline is the count, until every board has played its final and its cellar game. Only
+      // then is one champion and one cellar named — same rule THE RACE above follows.
+      if(c.bracketed){
+        var boards=sets.filter(function(s){ return s.teams&&s.teams.length; });
+        var done=function(k){ return boards.length>0 && boards.every(function(s){
+          return s.race && s.race[k].length && s.race[k].every(function(g){ return g.done; }); }); };
+        var cIn=done('crown'), vIn=done('vest');
+        var cPick=null, vPick=null;
+        if(cIn){ cPick=c.leaders.filter(function(r){ return r.champ; })[0]||c.crown; }
+        if(vIn){ vPick=c.cellar.filter(function(r){ return r.champ; })[0]||c.vest; }
+        el.innerHTML=
+          watchCard('crown','Crown watch &middot; most points of the three board winners',
+            cPick,'champion',c.leaders,c.missing,
+            {team:c.leaders.length+' still alive', meta:'Win your board first &middot; then most points of the three winners takes it &middot; nothing is called until all three boards are settled'})+
+          watchCard('vest','Vest watch &middot; fewest points of the three last-place teams',
+            vPick,'last',c.cellar,c.missing,
+            {team:c.cellar.length+' in danger', meta:'Finish last on your board first &middot; then fewest points of the three wears it &middot; nothing is called until all three boards are settled'});
+        return;
+      }
+      el.innerHTML=
+          watchCard('crown','Crown watch &middot; most points of the league leaders',
             c.crown,'1st',c.leaders,c.missing)+
           watchCard('vest','Vest watch &middot; fewest points of the last-place teams',
             c.vest,'last',c.cellar,c.missing);
