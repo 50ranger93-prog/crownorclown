@@ -1,7 +1,7 @@
 const COMMANDS = [
   { name: "intro", description: "Build your Expansion League card", type: 1 },
   { name: "block", description: "Put players on the trade block", type: 1 },
-  { name: "vote", description: "Vote for card of the year", type: 1 }
+  { name: "vote", description: "The crown and the vest — who is still alive, and the vote once all three boards settle", type: 1 }
 ];
 // Closed now that the commands are registered. This was an unauthenticated endpoint making an
 // authenticated Discord call — never worse than a rate limit, but no reason to leave it open to
