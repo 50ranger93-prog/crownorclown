@@ -32,7 +32,7 @@ export async function POST(request) {
 
   if (i.type === 2) {
     const asked = i.data?.name;
-    const cmd = asked === "block" ? "block" : asked === "vote" ? "vote" : "intro";
+    const cmd = asked === "block" ? "block" : asked === "vote" ? "vote" : asked === "crown" ? "crown" : asked === "clown" ? "clown" : "intro";
     const user = i.member?.user || i.user || {};
     const name = user.global_name || user.username || "";
     // A card link only has to survive one sitting, so 45 minutes is right for it. A vote link has
@@ -44,72 +44,77 @@ export async function POST(request) {
     const t = makeToken({ u: user.id, n: name, c: cmd }, mins);
     const origin = process.env.PUBLIC_URL || new URL(request.url).origin;
 
-    // /vote. From the first playoff week this is the crown and the vest: who is still playing for
-    // each, read live off the ESPN bracket the same way the site reads it, and — once all three
-    // boards have played their final and their 11th/12th game — the league's actual vote, as one
-    // Discord poll with the three champions and the three cellars on it. Nothing is put to a vote
-    // while a board is still playing, because the people on the ballot would change. Card of the
-    // year keeps the command only inside its own October window.
-    if (cmd === "vote") {
-      const cardWindow = Date.now() >= VOTE_OPENS && Date.now() <= VOTE_CLOSES;
-      if (!cardWindow) {
-        let facts = [];
-        try { facts = await race(); } catch { facts = []; }
-        const crown = facts.filter(f => f.side === "crown" && f.a);
-        const vest  = facts.filter(f => f.side === "vest"  && f.a);
-        if (!crown.length && !vest.length) {
-          return json({ type: 4, data: { flags: 64, content:
-            "Nothing to vote on yet. The crown and the vest are decided in the playoffs — win your board or finish last on it to be eligible, then points settle it across the three. Standings: https://www.crownorclown.com/#results" } });
-        }
-        const pts = n => Number(n).toFixed(1);
-        const tie = f => f.side === "crown"
-          ? `${f.league} · ${f.round === "final" ? "final" : "semifinal"}${f.done ? " · decided" : f.scoring ? " · scoring" : ""}\n` +
-            `   ${f.a} (${pts(f.aPts)} PF) vs ${f.b} (${pts(f.bPts)} PF)`
-          : `${f.league} · 11th/12th${f.done ? " · decided" : f.scoring ? " · scoring" : ""}\n` +
-            `   ${f.a} (${pts(f.aPts)} PF) vs ${f.b} (${pts(f.bPts)} PF)`;
-        // Settled means every board's final AND every board's cellar game is in. Three boards,
-        // six games, all decided — not a point before, however lopsided a game looks.
-        const boards = 3;
-        const settled = crown.length === boards && vest.length === boards &&
-                        crown.every(f => f.done && f.round === "final") && vest.every(f => f.done);
-        if (!settled) {
-          const nC = crown.reduce((n, f) => n + (f.done ? 1 : 2), 0);
-          const nV = vest.reduce((n, f) => n + (f.done ? 1 : 2), 0);
-          return json({ type: 4, data: { content: [
-            `👑 **The crown — ${nC} still alive**`,
-            ...crown.map(tie),
-            "",
-            `🦺 **The vest — ${nV} still in danger**`,
-            ...vest.map(tie),
-            "",
-            "Win your board and you're one of three for the crown; finish last and you're one of three for the vest. Nobody else is eligible. " +
-            "Nothing is called, and nothing goes to a vote, until all three boards are settled — then `/vote` opens the ballot. Live: https://www.crownorclown.com/#race",
-          ].join("\n"), allowed_mentions: { parse: [] } } });
-        }
-        // All in. One poll, six answers, pick one 👑 and one 🦺 — one message, no second step.
-        const ans = (emoji, text) => ({ poll_media: { text: text.length > 55 ? text.slice(0, 54).trimEnd() + "…" : text, emoji: { name: emoji } } });
-        const champs = crown.map(f => ({ n: f.won || f.a, pf: f.wonPts != null ? f.wonPts : f.aPts, lg: f.league }));
-        const cellars = vest.map(f => ({ n: f.lost || f.b, pf: f.lostPts != null ? f.lostPts : f.bPts, lg: f.league }));
-        return json({ type: 4, data: {
-          content: [
-            "**All three boards are settled.** Three champions, three cellars. Pick **one 👑 and one 🦺** — the poll runs 72 hours.",
-            "",
-            "👑 " + champs.map(c => `${c.n} (${pts(c.pf)} PF, ${c.lg})`).join(" · "),
-            "🦺 " + cellars.map(c => `${c.n} (${pts(c.pf)} PF, ${c.lg})`).join(" · "),
-            "",
-            "-# By the points rule the crown is the most PF of the three and the vest the fewest. The site shows that verdict; this is the league's say.",
-          ].join("\n"),
-          allowed_mentions: { parse: [] },
-          poll: {
-            question: { text: "Who wears the crown, and who wears the vest? Pick one of each." },
-            answers: [
-              ...champs.map(c => ans("👑", `${c.n} · ${pts(c.pf)} PF`)),
-              ...cellars.map(c => ans("🦺", `${c.n} · ${pts(c.pf)} PF`)),
-            ],
-            duration: 72, allow_multiselect: true, layout_type: 1,
-          },
-        } });
+    // /crown, /clown and /vote. From the first playoff week these read the live ESPN bracket the
+    // same way the site does: /crown is who is still playing for the crown, /clown is who is still
+    // in danger of the vest, /vote is both. Nothing is put to a vote while a board is still
+    // playing, because the people on the ballot would change. Once every board has played its
+    // final (for the crown) or its 11th/12th game (for the vest), the command posts the league's
+    // actual poll: three names, 72 hours. Card of the year keeps /vote only inside its own window.
+    const cardWindow = Date.now() >= VOTE_OPENS && Date.now() <= VOTE_CLOSES;
+    if (cmd === "crown" || cmd === "clown" || (cmd === "vote" && !cardWindow)) {
+      const want = cmd === "crown" ? ["crown"] : cmd === "clown" ? ["vest"] : ["crown", "vest"];
+      let facts = [];
+      try { facts = await race(); } catch { facts = []; }
+      const pts = n => Number(n).toFixed(1);
+      const boards = 3;
+      const sides = want.map(side => {
+        const games = facts.filter(f => f.side === side && f.a);
+        const settled = games.length === boards && games.every(f => f.done && (side !== "crown" || f.round === "final"));
+        const alive = games.reduce((n, f) => n + (f.done ? 1 : 2), 0);
+        const named = games.map(f => side === "crown"
+          ? { n: f.won || f.a, pf: f.wonPts != null ? f.wonPts : f.aPts, lg: f.league }
+          : { n: f.lost || f.b, pf: f.lostPts != null ? f.lostPts : f.bPts, lg: f.league });
+        return { side, games, settled, alive, named };
+      });
+      if (sides.every(x => !x.games.length)) {
+        return json({ type: 4, data: { flags: 64, content:
+          "Nothing here yet. The crown and the vest are decided in the playoffs: win your board or finish last on it to be eligible, then points settle it across the three boards. https://www.crownorclown.com/#results" } });
       }
+      const line = f => {
+        const st = f.done ? " · decided" : f.scoring ? " · scoring" : "";
+        const what = f.side === "crown" ? (f.round === "final" ? "final" : "semifinal") : "11th/12th";
+        return `${f.league} · ${what}${st}\n   ${f.a} (${pts(f.aPts)} PF) vs ${f.b} (${pts(f.bPts)} PF)`;
+      };
+      const head = x => x.side === "crown"
+        ? `👑 **THE CROWN — ${x.settled ? "three champions" : x.alive + " still alive"}**`
+        : `🦺 **THE VEST — ${x.settled ? "three cellars" : x.alive + " still in danger"}**`;
+      const rule = x => x.side === "crown"
+        ? "Win your board and you're one of three. Most regular-season points of the three champions takes the crown."
+        : "Finish last on your board and you're one of three. Fewest regular-season points of the three cellars wears the vest.";
+      // A poll only when THIS side is fully settled. With /vote both sides ride one poll (pick one
+      // of each); /crown and /clown each get their own three-name poll.
+      const ready = sides.filter(x => x.settled);
+      const open = sides.filter(x => !x.settled);
+      const ans = (emoji, text) => ({ poll_media: { text: text.length > 55 ? text.slice(0, 54).trimEnd() + "…" : text, emoji: { name: emoji } } });
+      const body = [];
+      for (const x of sides) {
+        body.push(head(x));
+        if (x.settled) body.push(...x.named.map(c => `   ${x.side === "crown" ? "👑" : "🦺"} ${c.n} — ${pts(c.pf)} PF (${c.lg})`));
+        else body.push(...x.games.map(line));
+        body.push(rule(x));
+        body.push("");
+      }
+      if (open.length) {
+        body.push(open.length === sides.length
+          ? "Nobody else is eligible. Nothing is called, and nothing goes to a vote, until every board is settled. Live: https://www.crownorclown.com/#race"
+          : "The other side is still playing — its vote opens when it settles.");
+      } else {
+        body.push(sides.length === 2 ? "**All settled. Pick one 👑 and one 🦺 — 72 hours.**" : "**All settled. Cast your vote — 72 hours.**");
+        body.push("-# The site shows the points verdict. This is the league's say.");
+      }
+      const data = { content: body.join("\n"), allowed_mentions: { parse: [] } };
+      if (ready.length === sides.length) {
+        const answers = [];
+        for (const x of ready) for (const c of x.named) answers.push(ans(x.side === "crown" ? "👑" : "🦺", `${c.n} · ${pts(c.pf)} PF`));
+        data.poll = {
+          question: { text: sides.length === 2 ? "Who wears the crown, and who wears the vest? Pick one of each."
+                              : sides[0].side === "crown" ? "Who wears the crown?" : "Who wears the vest?" },
+          answers, duration: 72, allow_multiselect: sides.length === 2, layout_type: 1,
+        };
+      }
+      return json({ type: 4, data });
+    }
+    if (cmd === "vote") {
       const link = `${origin}/cards/vote/?t=${encodeURIComponent(t)}`;
       const open = Date.now() >= VOTE_OPENS;
       return json({
