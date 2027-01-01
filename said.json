@@ -154,7 +154,8 @@
   "bomber:2026:w16",
   "tank:2026:w16",
   "poll:cooked:17",
-  "race:2026:976183547:vest:mp17"
+  "race:2026:976183547:vest:mp17",
+  "member:2026:w16:951407474:9"
  ],
  "texts": [
   "40aeea709920a2b1",
@@ -249,7 +250,8 @@
   "a08c38b1b2f4810f",
   "993481dfb9eb15e0",
   "442622bca11d02b2",
-  "79b8c7418a7a2f31"
+  "79b8c7418a7a2f31",
+  "a6b55f89f1dc9656"
  ],
  "managers": {
   "": 44,
@@ -267,7 +269,7 @@
   "BorderPatrol Vol 2": 2,
   "OnlyFins": 2,
   "Quintin's Marvelous Team": 2,
-  "REDBIRDSKELLY": 1,
+  "REDBIRDSKELLY": 2,
   "Quinn's Tremendous Team": 1,
   "Wait What!?": 2,
   "Tatanka": 1,
@@ -290,7 +292,7 @@
  },
  "angles": {
   "poll/poll": 23,
-  "member/record": 5,
+  "member/record": 6,
   "bunk/crowd": 2,
   "faab/bold": 1,
   "benched/crowd": 1,
@@ -332,7 +334,7 @@
  },
  "kinds": {
   "poll": 23,
-  "member": 19,
+  "member": 20,
   "bunk": 12,
   "faab": 8,
   "benched": 8,
@@ -371,7 +373,7 @@
   "2026-12-25": 1,
   "2026-12-29": 6,
   "2026-12-30": 3,
-  "2026-12-31": 2
+  "2026-12-31": 3
  },
- "lastKind": "race"
+ "lastKind": "member"
 }
