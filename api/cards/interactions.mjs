@@ -81,31 +81,38 @@ export async function POST(request) {
       const rule = x => x.side === "crown"
         ? "Win your board and you're one of three. Most regular-season points of the three champions takes the crown."
         : "Finish last on your board and you're one of three. Fewest regular-season points of the three cellars wears the vest.";
-      // A poll only when THIS side is fully settled. With /vote both sides ride one poll (pick one
-      // of each); /crown and /clown each get their own three-name poll.
-      const ready = sides.filter(x => x.settled);
-      const open = sides.filter(x => !x.settled);
+      // The poll is always on: whoever is still alive is on the ballot. Six names while the
+      // finals are being played, three once they are decided. /crown and /clown each carry one
+      // question; /vote carries both and you pick one of each.
       const ans = (emoji, text) => ({ poll_media: { text: text.length > 55 ? text.slice(0, 54).trimEnd() + "…" : text, emoji: { name: emoji } } });
       const body = [];
+      const answers = [];
       for (const x of sides) {
+        const emoji = x.side === "crown" ? "👑" : "🦺";
         body.push(head(x));
-        if (x.settled) body.push(...x.named.map(c => `   ${x.side === "crown" ? "👑" : "🦺"} ${c.n} — ${pts(c.pf)} PF (${c.lg})`));
-        else body.push(...x.games.map(line));
+        if (x.settled) {
+          body.push(...x.named.map(c => `   ${emoji} ${c.n} — ${pts(c.pf)} PF (${c.lg})`));
+          for (const c of x.named) answers.push(ans(emoji, `${c.n} · ${pts(c.pf)} PF`));
+        } else {
+          body.push(...x.games.map(line));
+          for (const f of x.games) {
+            // A decided game leaves one name in; an undecided one leaves both.
+            const keep = f.done ? [x.side === "crown" ? { n: f.won || f.a, pf: f.wonPts != null ? f.wonPts : f.aPts } : { n: f.lost || f.b, pf: f.lostPts != null ? f.lostPts : f.bPts }]
+                                : [{ n: f.a, pf: f.aPts }, { n: f.b, pf: f.bPts }];
+            for (const c of keep) answers.push(ans(emoji, `${c.n} · ${pts(c.pf)} PF`));
+          }
+        }
         body.push(rule(x));
         body.push("");
       }
-      if (open.length) {
-        body.push(open.length === sides.length
-          ? "Nobody else is eligible. Nothing is called, and nothing goes to a vote, until every board is settled. Live: https://www.crownorclown.com/#race"
-          : "The other side is still playing — its vote opens when it settles.");
-      } else {
-        body.push(sides.length === 2 ? "**All settled. Pick one 👑 and one 🦺 — 72 hours.**" : "**All settled. Cast your vote — 72 hours.**");
-        body.push("-# The site shows the points verdict. This is the league's say.");
-      }
+      const allSettled = sides.every(x => x.settled);
+      body.push(allSettled
+        ? (sides.length === 2 ? "**All settled. Pick one 👑 and one 🦺 — 72 hours.**" : "**All settled. Cast your vote — 72 hours.**")
+        : (sides.length === 2 ? "**Vote now — pick one 👑 and one 🦺.** Everyone still alive is on the ballot; it narrows as the games are decided. Live: https://www.crownorclown.com/#race"
+                              : "**Vote now.** Everyone still alive is on the ballot; it narrows as the games are decided. Live: https://www.crownorclown.com/#race"));
+      body.push("-# The site shows the points verdict. This is the league's say.");
       const data = { content: body.join("\n"), allowed_mentions: { parse: [] } };
-      if (ready.length === sides.length) {
-        const answers = [];
-        for (const x of ready) for (const c of x.named) answers.push(ans(x.side === "crown" ? "👑" : "🦺", `${c.n} · ${pts(c.pf)} PF`));
+      if (answers.length >= 2 && answers.length <= 10) {
         data.poll = {
           question: { text: sides.length === 2 ? "Who wears the crown, and who wears the vest? Pick one of each."
                               : sides[0].side === "crown" ? "Who wears the crown?" : "Who wears the vest?" },
